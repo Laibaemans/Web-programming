@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase - Products</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <h1 class="logo">ShopEase</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html#categories">Categories</a>
+            <a href="products.html">Products</a>
+            <a href="cart.html">Cart</a>
+            <a href="wishlist.html">Wishlist</a>
+            <a href="login.html">Login</a>
+        </nav>
+        <button onclick="openDrawer()">☰</button>
+    </header>
+
+    <div id="drawer" class="drawer">
+        <button onclick="closeDrawer()">✕</button>
+        <a href="index.html" onclick="closeDrawer()">Home</a>
+        <a href="index.html#categories" onclick="closeDrawer()">Categories</a>
+        <a href="products.html" onclick="closeDrawer()">Products</a>
+        <a href="cart.html" onclick="closeDrawer()">Cart</a>
+        <a href="wishlist.html" onclick="closeDrawer()">Wishlist</a>
+    </div>
+
+    <!-- All Products -->
+    <section id="products" class="section">
+        <h2>Our Products</h2>
+
+        <input
+            type="text"
+            id="search-input"
+            placeholder="Search products..."
+            oninput="filterProducts()"
+        >
+
+        <div class="filters">
+            <h3>Filter by Category</h3>
+
+            <label><input type="checkbox" name="category-filter" value="Electronics"> Electronics</label>
+            <label><input type="checkbox" name="category-filter" value="Clothing"> Clothing</label>
+            <label><input type="checkbox" name="category-filter" value="Shoes"> Shoes</label>
+            <label><input type="checkbox" name="category-filter" value="Accessories"> Accessories</label>
+            <label><input type="checkbox" name="category-filter" value="Home Appliances"> Home Appliances</label>
+
+            <h3>Maximum Price</h3>
+            <input type="range" id="price-filter" min="0" max="100000" value="100000">
+            <p>Rs. <span id="price-value">100000</span></p>
+
+            <h3>Brand</h3>
+            <select id="brand-filter">
+                <option value="all">All Brands</option>
+                <option value="Samsung">Samsung</option>
+                <option value="Apple">Apple</option>
+                <option value="Nike">Nike</option>
+                <option value="Adidas">Adidas</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <h3>Minimum Rating</h3>
+            <select id="rating-filter">
+                <option value="0">All Ratings</option>
+                <option value="3">3+ Stars</option>
+                <option value="4">4+ Stars</option>
+                <option value="4.5">4.5+ Stars</option>
+            </select>
+
+            <button onclick="resetFilters()">Reset Filters</button>
+        </div>
+
+        <div class="product-container" id="product-container"></div>
+    </section>
+
+    <!-- Product Details Popup -->
+    <div id="details-popup" class="popup">
+        <div class="popup-content">
+            <button type="button" class="close-popup" onclick="closeDetails()">✕</button>
+            <div id="product-details"></div>
+        </div>
+    </div>
+
+    <footer>
+        <h2>ShopEase</h2>
+        <p>Your favourite online shopping destination.</p>
+        <p>© 2026 ShopEase. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
